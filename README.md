@@ -55,8 +55,8 @@ Todas responden con la forma `{ data, error? }` y usan el código HTTP correcto 
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/TU-USUARIO/TU-REPO.git
-cd TU-REPO
+git clone https://github.com/joszuue/sazon-recetario.git
+cd sazon-recetario
 
 # 2. Instalar dependencias
 npm install
