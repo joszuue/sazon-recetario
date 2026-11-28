@@ -13,13 +13,23 @@ const LINKS = [
   { href: "/acerca", label: "Acerca" },
 ];
 
+/**
+ * usePathname() es un dato de tiempo de ejecución. Con Cache Components debe
+ * leerse dentro de <Suspense>; por eso separamos la vista (NavbarView) del
+ * componente que lee la ruta (Navbar). El layout usa NavbarView sin ruta activa
+ * como fallback mientras se resuelve.
+ */
 export default function Navbar() {
   const pathname = usePathname();
+  return <NavbarView pathname={pathname} />;
+}
+
+export function NavbarView({ pathname }: { pathname: string | null }) {
   const [open, setOpen] = useState(false);
   const { favorites } = useFavorites();
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    !!pathname && (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <header className="sticky top-0 z-40 border-b border-tinta/10 bg-crema/90 backdrop-blur">
