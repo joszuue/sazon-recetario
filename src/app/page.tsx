@@ -5,6 +5,53 @@ import RandomMeal from "@/components/RandomMeal";
 import { getCategories } from "@/lib/mealdb";
 import { categoryEs } from "@/lib/i18n";
 
+/** Iconos SVG en línea (estilo trazo) para las tarjetas del hero. */
+const iconProps = {
+  width: 24,
+  height: 24,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+const FEATURES = [
+  {
+    title: "Busca",
+    text: "por nombre del plato",
+    icon: (
+      <svg {...iconProps}>
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+    ),
+  },
+  {
+    title: "Explora",
+    text: "por categoría",
+    icon: (
+      <svg {...iconProps}>
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+    ),
+  },
+  {
+    title: "Guarda",
+    text: "tus favoritas",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M12 20.5s-7.5-4.6-9.5-9.2C1.2 8.1 3.3 4.5 6.8 4.5c2 0 3.4 1.1 4.2 2.3h2c.8-1.2 2.2-2.3 4.2-2.3 3.5 0 5.6 3.6 4.3 6.8-2 4.6-9.5 9.2-9.5 9.2z" />
+      </svg>
+    ),
+  },
+];
+
 /** Server Component asíncrono: consulta TheMealDB en el servidor. */
 async function CategoriesPreview() {
   const categories = await getCategories();
@@ -75,14 +122,12 @@ export default function HomePage() {
           </div>
         </div>
         <ul className="grid grid-cols-3 gap-3 text-center">
-          {[
-            ["🔎", "Busca", "por nombre del plato"],
-            ["🗂️", "Explora", "por categoría"],
-            ["❤️", "Guarda", "tus favoritas"],
-          ].map(([icon, title, text]) => (
-            <li key={title} className="rounded-2xl bg-papel p-4 sm:p-6">
-              <span className="text-3xl" aria-hidden="true">{icon}</span>
-              <p className="mt-2 font-display text-lg font-semibold">{title}</p>
+          {FEATURES.map(({ icon, title, text }) => (
+            <li key={title} className="flex flex-col items-center rounded-2xl bg-papel p-4 sm:p-6">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-terracota/10 text-terracota">
+                {icon}
+              </span>
+              <p className="mt-3 font-display text-lg font-semibold">{title}</p>
               <p className="text-xs text-tinta-suave sm:text-sm">{text}</p>
             </li>
           ))}
