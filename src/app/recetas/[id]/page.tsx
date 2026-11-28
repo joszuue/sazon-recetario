@@ -127,7 +127,7 @@ export default async function RecetaPage(props: PageProps<"/recetas/[id]">) {
       {video && (
         <section className="space-y-4">
           <h2 className="font-display text-2xl font-semibold">Video</h2>
-          <div className="aspect-video overflow-hidden rounded-2xl bg-tinta">
+          <div className="aspect-video max-w-3xl overflow-hidden rounded-2xl bg-tinta">
             <iframe
               src={video}
               title={`Video de ${meal.name}`}

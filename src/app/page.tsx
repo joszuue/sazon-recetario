@@ -95,7 +95,7 @@ export default function HomePage() {
       <section className="space-y-6">
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-display text-3xl font-semibold">Categorías populares</h2>
-          <Link href="/categorias" className="text-sm font-semibold text-terracota hover:underline">
+          <Link href="/categorias" className="whitespace-nowrap text-sm font-semibold text-terracota hover:underline">
             Ver todas →
           </Link>
         </div>
