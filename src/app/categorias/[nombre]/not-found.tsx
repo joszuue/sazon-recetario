@@ -3,7 +3,6 @@ import Link from "next/link";
 export default function CategoriaNoEncontrada() {
   return (
     <div className="mx-auto max-w-lg space-y-4 py-16 text-center">
-      <p className="text-6xl" aria-hidden="true">🧺</p>
       <h1 className="font-display text-3xl font-semibold">Categoría vacía</h1>
       <p className="text-tinta-suave">No encontramos recetas en esta categoría.</p>
       <Link

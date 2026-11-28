@@ -27,8 +27,7 @@ export default function FavoritesList() {
   if (favorites.length === 0) {
     return (
       <div className="rounded-3xl bg-papel p-10 text-center sm:p-16">
-        <p className="text-5xl" aria-hidden="true">🤍</p>
-        <h2 className="mt-4 font-display text-2xl font-semibold">Aún no tienes favoritos</h2>
+        <h2 className="font-display text-2xl font-semibold">Aún no tienes favoritos</h2>
         <p className="mx-auto mt-2 max-w-md text-tinta-suave">
           Pulsa el corazón de cualquier receta para guardarla aquí.
         </p>

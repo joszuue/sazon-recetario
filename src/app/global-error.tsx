@@ -8,7 +8,6 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
     <html lang="es">
       <body className="grid min-h-screen place-items-center bg-crema p-6 font-sans text-tinta">
         <div className="max-w-md space-y-4 text-center">
-          <p className="text-5xl" aria-hidden="true">🔥</p>
           <h1 className="text-2xl font-semibold">La aplicación tuvo un problema inesperado</h1>
           <button
             type="button"

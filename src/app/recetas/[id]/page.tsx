@@ -95,7 +95,7 @@ export default async function RecetaPage(props: PageProps<"/recetas/[id]">) {
                 rel="noopener noreferrer"
                 className="rounded-full border border-tinta/20 px-5 py-2.5 text-sm font-semibold hover:bg-papel"
               >
-                Fuente original ↗
+                Fuente original
               </a>
             )}
           </div>

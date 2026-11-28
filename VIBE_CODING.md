@@ -1,4 +1,4 @@
-# 🤖 Proceso de Vibe Coding: Sazón
+# Proceso de Vibe Coding: Sazón
 
 Este documento registra cómo construí **Sazón** con un asistente de IA (**Claude**) como copiloto. Recoge los prompts principales, las iteraciones, las decisiones técnicas y los problemas que aparecieron por el camino.
 

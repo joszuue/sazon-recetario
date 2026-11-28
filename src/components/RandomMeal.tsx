@@ -110,7 +110,7 @@ export default function RandomMeal() {
               disabled={status === "loading"}
               className="rounded-full border border-crema/30 px-5 py-2.5 text-sm font-semibold hover:bg-crema/10 disabled:opacity-50"
             >
-              🎲 Otra receta
+              Otra receta
             </button>
           </div>
         </div>
