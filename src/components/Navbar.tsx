@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useFavorites } from "@/hooks/useFavorites";
 
 const LINKS = [
@@ -17,11 +17,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const { favorites } = useFavorites();
-
-  // Cerrar el menú móvil al cambiar de ruta.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -87,6 +82,7 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
+                onClick={() => setOpen(false)}
                 className={`flex items-center justify-between rounded-lg px-3 py-3 font-medium ${
                   isActive(link.href) ? "bg-papel text-terracota" : "text-tinta"
                 }`}
