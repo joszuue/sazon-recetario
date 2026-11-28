@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Paleta cálida tipo "cocina de mercado": crema, terracota y verde oliva. */
+@theme {
+  --color-crema: #fbf6ee;
+  --color-papel: #f3ead9;
+  --color-tinta: #2b2118;
+  --color-tinta-suave: #6b5b4b;
+  --color-terracota: #c2512c;
+  --color-terracota-oscuro: #9c3d1f;
+  --color-oliva: #5f6b3a;
+  --color-mostaza: #e0a526;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-crema);
+  color: var(--color-tinta);
+}
+
+::selection {
+  background: var(--color-mostaza);
+  color: var(--color-tinta);
+}
+
+/* Animación del esqueleto de carga */
+@keyframes brillo {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #efe4d0 0%, #f8f1e4 50%, #efe4d0 100%);
+  background-size: 800px 100%;
+  animation: brillo 1.4s linear infinite;
 }
